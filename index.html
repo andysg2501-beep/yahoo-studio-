@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YahooStudio | Personalización de Ropa</title>
+
+    <!-- Google Analytics (Reemplaza 'G-XXXXXXXXXX' con tu ID real de medición) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-XXXXXXXXXX');
+    </script>
+
+    <!-- Fuentes de Google -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&family=Pacifico&family=Roboto+Mono:wght@500&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #1e293b;
+            --accent: #6366f1;
+            --accent-hover: #4f46e5;
+            --bg-light: #f8fafc;
+            --white: #ffffff;
+            --gray: #64748b;
+            --border: #e2e8f0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--primary);
+            line-height: 1.6;
+        }
+
+        /* Navegación */
+        header {
+            background-color: var(--white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--primary);
+            text-decoration: none;
+            letter-spacing: -1px;
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        nav {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .nav-btn {
+            background: none;
+            border: none;
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--primary);
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+
+        .nav-btn:hover {
+            color: var(--accent);
+        }
+
+        .cart-btn {
+            background-color: var(--primary);
+            color: var(--white);
+            padding: 0.6rem 1.2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: background 0.2s;
+        }
+
+        .cart-btn:hover {
+            background-color: var(--accent);
+        }
+
+        .cart-count {
+            background-color: var(--accent);
+            color: white;
+            font-size: 0.8rem;
+            padding: 2px 8px;
+            border-radius: 50%;
+        }
+
+        .cart-btn:hover .cart-count {
+            background-color: var(--primary);
+        }
+
+        /* Secciones / Vistas */
+        .view-section {
+            display: none;
+            padding: 2rem 5%;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .view-section.active {
+            display: block;
+        }
+
+        /* Hero / Portada con Imagen */
+        .hero {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 2.5rem;
+            margin-bottom: 2.5rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .hero-text h1 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1rem;
+        }
+
+        .hero-text p {
+            color: var(--gray);
+            margin-bottom: 1.5rem;
+            font-size: 1.05rem;
+        }
+
+        .hero-img-container {
+            width: 100%;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .hero-img-container img {
+            width: 100%;
+            height: auto;
+            display: block;
+            object-fit: cover;
+        }
+
+        /* Estudio de Personalización */
+        .studio-grid {
+            display: grid;
+            grid-template-columns: 1.1fr 1fr;
+            gap: 2.5rem;
+            background: var(--white);
+            padding: 2.5rem;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+        }
+
+        /* Lienzo de Vista Previa */
+        .preview-area {
+            background: #f1f5f9;
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            position: relative;
+            min-height: 500px;
+            border: 2px dashed #cbd5e1;
+        }
+
+        .garment-wrapper {
+            position: relative;
+            width: 340px;
+            height: 380px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        #garment-svg {
+            width: 100%;
+            height: 100%;
+            filter: drop-shadow(0 12px 18px rgba(0,0,0,0.15));
+            transition: all 0.3s ease;
+        }
+
+        /* Zona imprimible sobre la prenda */
+        .print-zone {
+            position: absolute;
+            top: 28%;
+            width: 145px;
+            height: 175px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        #preview-uploaded-img {
+            max-width: 100%;
+            max-height: 110px;
+            object-fit: contain;
+            display: none;
+            margin-bottom: 6px;
+        }
+
+        #preview-text {
+            font-weight: 800;
+            font-size: 18px;
+            word-wrap: break-word;
+            max-width: 100%;
+            line-height: 1.2;
+        }
+
+        /* Controles de Personalización */
+        .controls-area {
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+
+        .control-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .control-group label {
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--primary);
+        }
+
+        .garment-options {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.75rem;
+        }
+
+        .garment-btn {
+            padding: 0.8rem;
+            border: 2px solid var(--border);
+            background: var(--white);
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.2s;
+        }
+
+        .garment-btn.selected {
+            border-color: var(--accent);
+            background: #eef2ff;
+            color: var(--accent);
+        }
+
+        .color-swatches {
+            display: flex;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        .swatch {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 2px solid #cbd5e1;
+            transition: transform 0.2s;
+        }
+
+        .swatch.selected {
+            transform: scale(1.18);
+            border: 3px solid var(--accent);
+        }
+
+        input[type="text"], select, input[type="file"] {
+            padding: 0.75rem;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 0.95rem;
+            width: 100%;
+        }
+
+        .row-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: var(--white);
+            border: none;
+            padding: 1rem;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s;
+            margin-top: 0.5rem;
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-hover);
+        }
+
+        .btn-secondary {
+            background: #e2e8f0;
+            color: var(--primary);
+            border: none;
+            padding: 0.5rem 0.9rem;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        /* Página Nosotros */
+        .about-header {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 3rem;
+        }
+
+        .about-header h2 {
+            font-size: 2.4rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .team-card {
+            background: var(--white);
+            padding: 2rem 1.5rem;
+            border-radius: 14px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            border-top: 4px solid var(--accent);
+        }
+
+        .avatar {
+            width: 70px;
+            height: 70px;
+            background: #eef2ff;
+            color: var(--accent);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 800;
+            margin: 0 auto 1rem;
+        }
+
+        .team-card h3 {
+            font-size: 1.15rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .team-role {
+            color: var(--gray);
+            font-size: 0.85rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .team-phone {
+            background: var(--bg-light);
+            padding: 0.5rem;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--primary);
+        }
+
+        /* Carrito Lateral (Drawer) */
+        .cart-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.5);
+            display: none;
+            justify-content: flex-end;
+            z-index: 200;
+        }
+
+        .cart-overlay.open {
+            display: flex;
+        }
+
+        .cart-drawer {
+            background: var(--white);
+            width: 100%;
+            max-width: 420px;
+            height: 100%;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 1rem;
+        }
+
+        .close-cart {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .cart-items {
+            flex: 1;
+            overflow-y: auto;
+            padding: 1rem 0;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--bg-light);
+            padding: 1rem;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+        }
+
+        .cart-item-info h4 {
+            font-size: 0.95rem;
+        }
+
+        .cart-item-info p {
+            font-size: 0.8rem;
+            color: var(--gray);
+        }
+
+        .remove-item {
+            color: #ef4444;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 0.85rem;
+        }
+
+        .cart-footer {
+            border-top: 1px solid var(--border);
+            padding-top: 1rem;
+        }
+
+        .total-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.2rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+
+        @media (max-width: 900px) {
+            .hero, .studio-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Encabezado y Navegación -->
+    <header>
+        <a href="#" class="logo" onclick="switchView('home')">Yahoo<span>Studio</span></a>
+        <nav>
+            <button class="nav-btn" onclick="switchView('home')">Diseñar Prenda</button>
+            <button class="nav-btn" onclick="switchView('about')">Nosotros</button>
+            <button class="cart-btn" onclick="toggleCart()">
+                🛒 Carrito <span class="cart-count" id="cart-count">0</span>
+            </button>
+        </nav>
+    </header>
+
+    <!-- VISTA 1: PÁGINA PRINCIPAL Y PERSONALIZADOR -->
+    <main id="home-view" class="view-section active">
+        <!-- Banner Principal con la imagen proporcionada -->
+        <section class="hero">
+            <div class="hero-text">
+                <h1>Bienvenido a <span style="color: var(--accent);">YahooStudio</span></h1>
+                <p>Crea prendas únicas con tu propio estilo. Selecciona tu silueta favorita entre playeras, sudaderas, chamarras o suéteres, añade frases personalizadas o sube tus propios diseños e ilustraciones.</p>
+                <a href="#studio" class="btn-primary" style="display: inline-block; text-decoration: none;">Comenzar a Personalizar</a>
+            </div>
+            <div class="hero-img-container">
+                <!-- Nota: Guarda la imagen como 'coleccion-yahoostudio.jpg' en la misma carpeta o usa su ruta local -->
+                <img src="image_d0bcec.jpg" alt="Colección de ropa personalizada YahooStudio" onerror="this.src='https://images.unsplash.com/photo-1523381210434-271e8be1f52b?auto=format&fit=crop&w=900&q=80'">
+            </div>
+        </section>
+
+        <!-- Estudio de Personalización -->
+        <section id="studio" class="studio-grid">
+            <!-- Vista Previa con Silueta Dinámica -->
+            <div class="preview-area">
+                <div class="garment-wrapper">
+                    <!-- SVG Dinámico de la Prenda -->
+                    <svg id="garment-svg" viewBox="0 0 300 340" xmlns="http://www.w3.org/2000/svg">
+                        <path id="garment-path" d="M 85 35 C 110 52, 190 52, 215 35 L 285 75 L 260 130 L 220 110 L 220 315 L 80 315 L 80 110 L 40 130 L 15 75 Z" fill="#ffffff" stroke="#cbd5e1" stroke-width="3" stroke-linejoin="round"/>
+                        <g id="garment-details"></g>
+                    </svg>
+
+                    <!-- Área donde se proyecta la imagen subida y el texto -->
+                    <div class="print-zone" id="print-zone">
+                        <img id="preview-uploaded-img" src="" alt="Diseño del cliente">
+                        <div id="preview-text">TU DISEÑO</div>
+                    </div>
+                </div>
+                <p style="margin-top: 1rem; font-size: 0.85rem; color: var(--gray);">Vista previa en tiempo real</p>
+            </div>
+
+            <!-- Panel de Controles -->
+            <div class="controls-area">
+                <h2>Personaliza tu Prenda</h2>
+
+                <!-- 1. Selección de Prenda -->
+                <div class="control-group">
+                    <label>1. Elige el tipo de prenda:</label>
+                    <div class="garment-options">
+                        <button class="garment-btn selected" onclick="selectGarment('playera', 250, this)">
+                            <span>👕 Playera</span> <span>$250</span>
+                        </button>
+                        <button class="garment-btn" onclick="selectGarment('sudadera', 480, this)">
+                            <span>🧥 Sudadera</span> <span>$480</span>
+                        </button>
+                        <button class="garment-btn" onclick="selectGarment('chamarra', 650, this)">
+                            <span>🧥 Chamarra</span> <span>$650</span>
+                        </button>
+                        <button class="garment-btn" onclick="selectGarment('sueter', 420, this)">
+                            <span>🧶 Suéter</span> <span>$420</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 2. Color de la Prenda -->
+                <div class="control-group">
+                    <label>2. Color de la prenda:</label>
+                    <div class="color-swatches">
+                        <div class="swatch selected" style="background: #ffffff;" onclick="selectColor('#ffffff', 'Blanco', this)"></div>
+                        <div class="swatch" style="background: #1e293b;" onclick="selectColor('#1e293b', 'Negro', this)"></div>
+                        <div class="swatch" style="background: #e5dcc5;" onclick="selectColor('#e5dcc5', 'Arena', this)"></div>
+                        <div class="swatch" style="background: #c89d3c;" onclick="selectColor('#c89d3c', 'Mostaza', this)"></div>
+                        <div class="swatch" style="background: #a5c4d4;" onclick="selectColor('#a5c4d4', 'Azul Cielo', this)"></div>
+                        <div class="swatch" style="background: #475569;" onclick="selectColor('#475569', 'Gris Oxford', this)"></div>
+                    </div>
+                </div>
+
+                <!-- 3. Subir Imagen Propia -->
+                <div class="control-group">
+                    <label>3. Sube tu propio diseño (Imagen PNG/JPG):</label>
+                    <div style="display: flex; gap: 0.5rem; align-items: center;">
+                        <input type="file" id="image-upload" accept="image/*" onchange="handleImageUpload(event)">
+                        <button type="button" class="btn-secondary" onclick="clearImage()">Quitar</button>
+                    </div>
+                </div>
+
+                <!-- 4. Texto Personalizado -->
+                <div class="control-group">
+                    <label>4. Agrega texto personalizado (opcional):</label>
+                    <input type="text" id="custom-text-input" placeholder="Escribe tu frase o nombre..." value="TU DISEÑO" oninput="updateText()">
+                </div>
+
+                <div class="row-2">
+                    <div class="control-group">
+                        <label>Color de texto:</label>
+                        <input type="color" id="text-color-input" value="#1e293b" oninput="updateText()" style="height: 42px; padding: 2px;">
+                    </div>
+                    <div class="control-group">
+                        <label>Tipografía:</label>
+                        <select id="font-family-input" onchange="updateText()">
+                            <option value="'Montserrat', sans-serif">Moderna (Sans)</option>
+                            <option value="'Pacifico', cursive">Manuscrita (Script)</option>
+                            <option value="'Roboto Mono', monospace">Urbana (Mono)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- 5. Talla -->
+                <div class="control-group">
+                    <label>5. Selecciona tu talla:</label>
+                    <select id="size-input">
+                        <option value="CH">Chica (CH)</option>
+                        <option value="M" selected>Mediana (M)</option>
+                        <option value="G">Grande (G)</option>
+                        <option value="EG">Extra Grande (EG)</option>
+                    </select>
+                </div>
+
+                <button class="btn-primary" onclick="addToCart()">Agregar al Carrito - $<span id="current-price">250</span> MXN</button>
+            </div>
+        </section>
+    </main>
+
+    <!-- VISTA 2: INFORMACIÓN DE NOSOTROS -->
+    <section id="about-view" class="view-section">
+        <div class="about-header">
+            <h2>Sobre <span style="color: var(--accent);">YahooStudio</span></h2>
+            <p>Somos un estudio creativo dedicado a transformar tus ideas en prendas de alta calidad. Conoce al equipo detrás de cada diseño y contáctanos directamente para pedidos especiales.</p>
+        </div>
+
+        <div class="team-grid">
+            <div class="team-card">
+                <div class="avatar">AS</div>
+                <h3>Antonio Soria</h3>
+                <span class="team-role">Director Creativo & Fundador</span>
+                <div class="team-phone">📞 +52 55 4829 1034</div>
+            </div>
+
+            <div class="team-card">
+                <div class="avatar">AS</div>
+                <h3>Andrea Salguero</h3>
+                <span class="team-role">Diseño Gráfico & Estampado</span>
+                <div class="team-phone">📞 +52 55 7391 8420</div>
+            </div>
+
+            <div class="team-card">
+                <div class="avatar">YM</div>
+                <h3>Yishai Mondragon</h3>
+                <span class="team-role">Producción & Calidad Textil</span>
+                <div class="team-phone">📞 +52 55 6104 9582</div>
+            </div>
+
+            <div class="team-card">
+                <div class="avatar">SP</div>
+                <h3>Sofia Perez</h3>
+                <span class="team-role">Atención a Clientes & Ventas</span>
+                <div class="team-phone">📞 +52 55 8942 3716</div>
+            </div>
+
+            <div class="team-card">
+                <div class="avatar">AJ</div>
+                <h3>Ana Julia Recamier</h3>
+                <span class="team-role">Marketing & Experiencias Digitales</span>
+                <div class="team-phone">📞 +52 55 3257 6098</div>
+            </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 3rem;">
+            <button class="btn-primary" onclick="switchView('home')">← Volver al Personalizador</button>
+        </div>
+    </section>
+
+    <!-- CARRITO DE COMPRAS LATERAL -->
+    <div class="cart-overlay" id="cart-overlay" onclick="closeCartOutside(event)">
+        <div class="cart-drawer">
+            <div>
+                <div class="cart-header">
+                    <h3>Tu Carrito YahooStudio</h3>
+                    <button class="close-cart" onclick="toggleCart()">✕</button>
+                </div>
+                <div class="cart-items" id="cart-items-container">
+                    <p style="color: var(--gray); text-align: center; margin-top: 2rem;">Tu carrito está vacío.</p>
+                </div>
+            </div>
+
+            <div class="cart-footer">
+                <div class="total-row">
+                    <span>Total:</span>
+                    <span>$<span id="cart-total">0</span> MXN</span>
+                </div>
+                <button class="btn-primary" style="width: 100%;" onclick="checkout()">Finalizar Compra</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- LÓGICA JAVASCRIPT -->
+    <script>
+        // Siluetas SVG detalladas para cada tipo de prenda
+        const garmentSilhouettes = {
+            playera: {
+                name: 'Playera',
+                path: 'M 85 35 C 110 52, 190 52, 215 35 L 285 75 L 260 130 L 220 110 L 220 315 L 80 315 L 80 110 L 40 130 L 15 75 Z',
+                details: '<path d="M 85 35 C 110 62, 190 62, 215 35" fill="none" stroke="#94a3b8" stroke-width="2"/>'
+            },
+            sudadera: {
+                name: 'Sudadera',
+                path: 'M 95 40 L 205 40 L 275 85 L 265 255 L 230 255 L 220 120 L 220 315 L 80 315 L 80 120 L 70 255 L 35 255 L 25 85 Z',
+                details: `
+                    <!-- Capucha -->
+                    <path d="M 95 40 C 95 5, 205 5, 205 40 C 180 65, 120 65, 95 40 Z" fill="rgba(0,0,0,0.06)" stroke="#94a3b8" stroke-width="2"/>
+                    <!-- Cordones -->
+                    <line x1="135" y1="55" x2="135" y2="95" stroke="#94a3b8" stroke-width="2.5" stroke-linecap="round"/>
+                    <line x1="165" y1="55" x2="165" y2="95" stroke="#94a3b8" stroke-width="2.5" stroke-linecap="round"/>
+                    <!-- Bolsa Canguro -->
+                    <path d="M 105 235 L 195 235 L 205 295 L 95 295 Z" fill="rgba(0,0,0,0.04)" stroke="#94a3b8" stroke-width="1.5"/>
+                `
+            },
+            chamarra: {
+                name: 'Chamarra',
+                path: 'M 90 35 L 210 35 L 280 80 L 268 260 L 232 260 L 220 115 L 220 315 L 80 315 L 80 115 L 68 260 L 32 260 L 20 80 Z',
+                details: `
+                    <!-- Cuello alto -->
+                    <path d="M 90 35 L 105 18 L 195 18 L 210 35 L 150 55 Z" fill="rgba(0,0,0,0.08)" stroke="#94a3b8" stroke-width="2"/>
+                    <!-- Cierre central -->
+                    <line x1="150" y1="55" x2="150" y2="315" stroke="#64748b" stroke-width="2.5" stroke-dasharray="5,3"/>
+                    <!-- Bolsillos laterales -->
+                    <line x1="100" y1="230" x2="115" y2="275" stroke="#94a3b8" stroke-width="2"/>
+                    <line x1="200" y1="230" x2="185" y2="275" stroke="#94a3b8" stroke-width="2"/>
+                `
+            },
+            sueter: {
+                name: 'Suéter',
+                path: 'M 90 38 C 115 58, 185 58, 210 38 L 278 82 L 265 260 L 232 260 L 220 115 L 220 315 L 80 315 L 80 115 L 68 260 L 35 260 L 22 82 Z',
+                details: `
+                    <!-- Cuello acanalado -->
+                    <path d="M 90 38 C 115 68, 185 68, 210 38" fill="none" stroke="#94a3b8" stroke-width="5"/>
+                    <!-- Pretina inferior y puños tejidos -->
+                    <rect x="80" y="295" width="140" height="20" fill="rgba(0,0,0,0.06)" stroke="#94a3b8" stroke-width="1.5"/>
+                    <rect x="35" y="242" width="33" height="18" fill="rgba(0,0,0,0.06)" stroke="#94a3b8" stroke-width="1.5"/>
+                    <rect x="232" y="242" width="33" height="18" fill="rgba(0,0,0,0.06)" stroke="#94a3b8" stroke-width="1.5"/>
+                `
+            }
+        };
+
+        // Estado actual del personalizador
+        let currentState = {
+            type: 'playera',
+            name: 'Playera',
+            price: 250,
+            colorHex: '#ffffff',
+            colorName: 'Blanco',
+            text: 'TU DISEÑO',
+            hasImage: false,
+            imageData: ''
+        };
+
+        let cart = [];
+
+        // Cambiar entre vistas (Inicio / Nosotros)
+        function switchView(viewName) {
+            document.querySelectorAll('.view-section').forEach(sec => sec.classList.remove('active'));
+            document.getElementById(viewName + '-view').classList.add('active');
+            window.scrollTo(0, 0);
+
+            // Registrar evento en Google Analytics
+            if (typeof gtag === 'function') {
+                gtag('event', 'page_view', { page_title: viewName });
+            }
+        }
+
+        // Cambiar tipo de prenda y actualizar su silueta SVG
+        function selectGarment(type, price, btnElement) {
+            document.querySelectorAll('.garment-btn').forEach(b => b.classList.remove('selected'));
+            btnElement.classList.add('selected');
+
+            const garment = garmentSilhouettes[type];
+            currentState.type = type;
+            currentState.name = garment.name;
+            currentState.price = price;
+
+            document.getElementById('garment-path').setAttribute('d', garment.path);
+            document.getElementById('garment-details').innerHTML = garment.details;
+            document.getElementById('current-price').textContent = price;
+
+            // Ajustar posición de impresión ligeramente si es chamarra (por el cierre)
+            const printZone = document.getElementById('print-zone');
+            if (type === 'chamarra') {
+                printZone.style.left = '54%';
+                printZone.style.width = '85px';
+            } else {
+                printZone.style.left = 'auto';
+                printZone.style.width = '145px';
+            }
+        }
+
+        // Cambiar color de la prenda
+        function selectColor(hex, name, swatchElement) {
+            document.querySelectorAll('.swatch').forEach(s => s.classList.remove('selected'));
+            swatchElement.classList.add('selected');
+
+            currentState.colorHex = hex;
+            currentState.colorName = name;
+            document.getElementById('garment-path').setAttribute('fill', hex);
+        }
+
+        // Subir imagen del usuario
+        function handleImageUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const imgElement = document.getElementById('preview-uploaded-img');
+                imgElement.src = e.target.result;
+                imgElement.style.display = 'block';
+                currentState.hasImage = true;
+                currentState.imageData = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        // Quitar imagen subida
+        function clearImage() {
+            document.getElementById('image-upload').value = '';
+            const imgElement = document.getElementById('preview-uploaded-img');
+            imgElement.src = '';
+            imgElement.style.display = 'none';
+            currentState.hasImage = false;
+            currentState.imageData = '';
+        }
+
+        // Actualizar texto en tiempo real
+        function updateText() {
+            const textVal = document.getElementById('custom-text-input').value;
+            const colorVal = document.getElementById('text-color-input').value;
+            const fontVal = document.getElementById('font-family-input').value;
+
+            const previewText = document.getElementById('preview-text');
+            previewText.textContent = textVal;
+            previewText.style.color = colorVal;
+            previewText.style.fontFamily = fontVal;
+            currentState.text = textVal;
+        }
+
+        // Agregar producto al carrito
+        function addToCart() {
+            const size = document.getElementById('size-input').value;
+            const item = {
+                id: Date.now(),
+                name: currentState.name,
+                color: currentState.colorName,
+                size: size,
+                price: currentState.price,
+                text: currentState.text || 'Sin texto',
+                hasImage: currentState.hasImage
+            };
+
+            cart.push(item);
+            updateCartUI();
+            toggleCart(true);
+
+            if (typeof gtag === 'function') {
+                gtag('event', 'add_to_cart', {
+                    currency: 'MXN',
+                    value: item.price,
+                    items: [{ item_name: item.name }]
+                });
+            }
+        }
+
+        // Eliminar artículo del carrito
+        function removeFromCart(id) {
+            cart = cart.filter(item => item.id !== id);
+            updateCartUI();
+        }
+
+        // Actualizar interfaz del carrito
+        function updateCartUI() {
+            const container = document.getElementById('cart-items-container');
+            const countBadge = document.getElementById('cart-count');
+            const totalEl = document.getElementById('cart-total');
+
+            countBadge.textContent = cart.length;
+
+            if (cart.length === 0) {
+                container.innerHTML = '<p style="color: var(--gray); text-align: center; margin-top: 2rem;">Tu carrito está vacío.</p>';
+                totalEl.textContent = '0';
+                return;
+            }
+
+            let total = 0;
+            container.innerHTML = cart.map(item => {
+                total += item.price;
+                return `
+                    <div class="cart-item">
+                        <div class="cart-item-info">
+                            <h4>${item.name} (${item.color} - Talla ${item.size})</h4>
+                            <p>Texto: "${item.text}" | ${item.hasImage ? 'Con imagen propia 🖼️' : 'Solo texto'}</p>
+                            <strong>$${item.price} MXN</strong>
+                        </div>
+                        <button class="remove-item" onclick="removeFromCart(${item.id})">Eliminar</button>
+                    </div>
+                `;
+            }).join('');
+
+            totalEl.textContent = total;
+        }
+
+        // Abrir/Cerrar carrito
+        function toggleCart(forceOpen = null) {
+            const overlay = document.getElementById('cart-overlay');
+            if (forceOpen === true) {
+                overlay.classList.add('open');
+            } else {
+                overlay.classList.toggle('open');
+            }
+        }
+
+        function closeCartOutside(e) {
+            if (e.target.id === 'cart-overlay') {
+                toggleCart(false);
+            }
+        }
+
+        // Simular compra
+        function checkout() {
+            if (cart.length === 0) {
+                alert('Agrega al menos una prenda personalizada a tu carrito.');
+                return;
+            }
+            alert('¡Gracias por tu compra en YahooStudio! Tu pedido está en proceso de producción.');
+            cart = [];
+            updateCartUI();
+            toggleCart(false);
+        }
+    </script>
+</body>
+</html>
